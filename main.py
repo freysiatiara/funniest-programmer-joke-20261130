@@ -32,6 +32,8 @@ def main() -> None:
         raise ValueError("joke line must not be empty")
     if "\n" in line or "\r" in line:
         raise ValueError("joke line must be a single line")
+    if line != line.strip():
+        raise ValueError("joke line must not have leading or trailing whitespace")
     if not 1 <= len(line) <= 140:
         raise ValueError("joke line must be 1-140 characters")
 
